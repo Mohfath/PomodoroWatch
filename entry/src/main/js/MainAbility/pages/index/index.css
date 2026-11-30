@@ -102,13 +102,15 @@
 .badgeIcon { margin-right: 0px; }
 .doneTitle { width: 300px; height: 50px; font-size: 38px; color: #E4E1E6; text-align: center; margin-top: 4px; }
 .doneSub { width: 240px; height: 30px; font-size: 24px; color: #9A989B; text-align: center; }
-.restBtn { width: 250px; height: 60px; border-radius: 30px; background-color: #6DFE9C; justify-content: center; align-items: center; flex-direction: row; margin-top: 40px; }
-.restBtnText { width: 180px; height: 40px; font-size: 30px; color: #00210C; text-align: center; }
-.extendBtn { width: 180px; height: 50px; border-radius: 25px; background-color: #2A2A2D; justify-content: center; align-items: center; flex-direction: row; margin-top: 10px; }
-.extendText { width: 80px; height: 40px; font-size: 30px; color: #E4E1E6; text-align: center; }
+.restBtn { width: 290px; height: 60px; border-radius: 30px; background-color: #6DFE9C; justify-content: center; align-items: center; flex-direction: row; margin-top: 40px; }
+.restBtnText { width: 220px; height: 40px; font-size: 30px; color: #00210C; text-align: center; }
+.extendBtn { width: 200px; height: 50px; border-radius: 25px; background-color: #2A2A2D; justify-content: center; align-items: center; flex-direction: row; margin-top: 10px; }
+.extendText { width: 110px; height: 40px; font-size: 30px; color: #E4E1E6; text-align: center; }
 .doneEnd { width: 200px; height: 40px; justify-content: center; align-items: center; margin-top: 10px; }
 .doneEndText { width: 160px; height: 40px; font-size: 30px; color: #C8C6C9; text-align: center; }
 /* Glow: must stay after .ring */
-.glow1 { radius: 232px; stroke-width: 4px; color: #6B3A1F; background-color: #6B3A1F; }
-.glow2 { radius: 228px; stroke-width: 4px; color: #3F2313; background-color: #3F2313; }
-.glow3 { radius: 224px; stroke-width: 4px; color: #1F120A; background-color: #1F120A; }
+.glow1 { radius: 232px; stroke-width: 6px; color: #A8592B; background-color: #A8592B; }
+.glow2 { radius: 227px; stroke-width: 6px; color: #7F431F; background-color: #7F431F; }
+.glow3 { radius: 222px; stroke-width: 6px; color: #582F16; background-color: #582F16; }
+.glow4 { radius: 217px; stroke-width: 6px; color: #371D0E; background-color: #371D0E; }
+.glow5 { radius: 212px; stroke-width: 6px; color: #1D0F07; background-color: #1D0F07; }

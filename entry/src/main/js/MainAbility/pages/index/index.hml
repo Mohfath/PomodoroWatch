@@ -181,10 +181,12 @@
           <text class="doneEndText">End day</text>
         </div>
       </div>
-      <!-- three faint rings imitate the glow; drawn last = on top -->
+      <!-- five rings, bright to faint inward, imitate the glow; drawn last = on top -->
       <progress type="arc" class="ring glow1" percent="100"></progress>
       <progress type="arc" class="ring glow2" percent="100"></progress>
       <progress type="arc" class="ring glow3" percent="100"></progress>
+      <progress type="arc" class="ring glow4" percent="100"></progress>
+      <progress type="arc" class="ring glow5" percent="100"></progress>
     </stack>
   </div>
 

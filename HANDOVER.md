@@ -8,6 +8,9 @@ Written 2026-11-30. Read this first, then `SPEC.md` and `FINDINGS.md` (both olde
 
 ## Next step
 
+**Current state (end of 2026-11-30, supersedes older notes below):** Start, Configure, Focus, Paused and Focus done are previewed and accepted (Focus done has a five-ring halo; widened button labels). Remaining: check Focus done buttons (START REST, +5 min, End day); decide Rest design (Skip/Pause/Sound vs current); build Rest over and Today summary (watch the page size limit); sign and test on the real watch. Tip: to preview a screen, temporarily force `this.screen` in `refresh()`.
+
+
 See "Drawn digits" below.
 
 **Drawn digits (previewed and working on Focus).** The Focus screen timer is now drawn from small bars (`common/digits.js`, test in `test/digits.test.js`, CSS section "Drawn digits"), because text above 38px did not render in the Previewer (44, 56, 60, 72, 96 tried). The real watch may render large text fine. Paused and Rest still use 38px text; add the digits there only after the user approves the look. Paused screen is built and previewed. This section supersedes the old Next step. Now also on Paused (dimmed, `.pausedDigits`/`.dimLit`) and Rest, not yet previewed. The two digit blocks in index.hml must be edited together. Next: preview Paused and Rest; re-test Stop/Pause/Skip and check Rest still shows 38px text; The user likes the grey unlit bars: KEEP them (`.segH`/`.segV` background in index.css, now #1F1F22; do not make them black). Each bar holds an `if` child that lights it. Frozen bars were caused by `TypeError: Expected a function` from string methods in the first digits.js (bound inline style was never proven broken). JS errors show in `%LOCALAPPDATA%\Huawei\DevEcoStudio3.1\log\previewer.log`. Pre-change screen files are in `backup-38px/` (copy back to revert).
