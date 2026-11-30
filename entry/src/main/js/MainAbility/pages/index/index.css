@@ -1,0 +1,114 @@
+/* Colors from DESIGN.md. Lite wearable: use only font-size 30 / 38 and give every element an explicit size,
+   otherwise larger text and unsized rows render as nothing or get clipped. */
+.container { width: 100%; height: 100%; background-color: #000000; justify-content: center; align-items: center; flex-direction: column; }
+.row { width: 400px; height: 80px; justify-content: center; align-items: center; flex-direction: row; margin-top: 12px; }
+.chip { width: 180px; height: 44px; font-size: 30px; color: #E4E1E6; background-color: #18181B; border-radius: 22px; text-align: center; }
+.muted { width: 400px; height: 40px; font-size: 30px; color: #9CA3AF; margin-top: 8px; text-align: center; }
+.title { width: 360px; height: 50px; font-size: 38px; color: #FFFFFF; text-align: center; margin-bottom: 8px; }
+.phase { width: 360px; height: 50px; font-size: 38px; text-align: center; }
+.time { width: 360px; height: 50px; font-size: 38px; color: #FFFFFF; text-align: center; margin-top: 8px; margin-bottom: 8px; }
+.big { width: 360px; height: 50px; font-size: 38px; text-align: center; }
+.line { width: 360px; height: 40px; font-size: 30px; color: #E4E1E6; text-align: center; margin-top: 4px; }
+.grey { color: #9CA3AF; }
+.orange { color: #FF8A3D; }
+.green { color: #4ADE80; }
+.value { width: 200px; height: 40px; font-size: 30px; text-align: center; }
+/* Running screen */
+.phaseChip { width: 240px; height: 48px; border-radius: 24px; background-color: #1B1B1E; justify-content: center; align-items: center; flex-direction: row; margin-top: 40px; }
+.chipDot { width: 12px; height: 12px; border-radius: 6px; margin-right: 10px; }
+.orangeDot { background-color: #FF8A3D; }
+.greenDot { background-color: #4ADE80; }
+.chipWord { width: 120px; height: 40px; font-size: 30px; text-align: center; }
+.chipCount { width: 60px; height: 40px; font-size: 30px; color: #9CA3AF; text-align: center; }
+.flowRow { width: 240px; height: 40px; justify-content: center; align-items: center; flex-direction: row; }
+.flowText { width: 160px; height: 40px; font-size: 30px; color: #DDC1B3; text-align: center; }
+.controls { width: 360px; height: 88px; justify-content: center; align-items: center; flex-direction: row; margin-top: 36px; }
+/* Drawn digits (Focus, Rest, Paused): 44x80 each, in a 360x90 slot. */
+.digits { width: 360px; height: 90px; justify-content: center; align-items: center; flex-direction: row; margin-top: 48px; }
+.digit { width: 44px; height: 80px; flex-direction: column; align-items: center; margin-left: 4px; margin-right: 4px; }
+.segH { width: 34px; height: 10px; background-color: #1F1F22; border-radius: 5px; }
+.segRow { width: 44px; height: 25px; flex-direction: row; }
+.segV { width: 10px; height: 25px; background-color: #1F1F22; border-radius: 5px; }
+.litH { width: 34px; height: 10px; border-radius: 5px; background-color: #FFFFFF; }
+.litV { width: 10px; height: 25px; border-radius: 5px; background-color: #FFFFFF; }
+.segGap { margin-right: 24px; }
+.colon { width: 24px; height: 80px; flex-direction: column; align-items: center; justify-content: center; }
+.colonDot { width: 10px; height: 10px; border-radius: 5px; background-color: #FFFFFF; margin-top: 9px; margin-bottom: 9px; }
+/* Paused digits: same centre line as the running screen, dimmed. Keep after the .digits/.lit and .colonDot rules. */
+.pausedDigits { height: 80px; margin-top: 53px; }
+.dimLit { background-color: #8E8C8F; }
+/* Paused screen. Dim colours are pre-blended; chip and timer line up with the running screen. */
+.dimDot { background-color: #A35E33; }
+.pausedWord { width: 150px; height: 40px; font-size: 30px; color: #DDC1B3; text-align: center; }
+.pausedPhase { width: 300px; height: 40px; font-size: 30px; color: #7C7A7D; text-align: center; }
+.resumeBtn { width: 240px; height: 64px; border-radius: 32px; background-color: #FF8A3D; justify-content: center; align-items: center; flex-direction: row; margin-top: 8px; }
+.resumeIcon { margin-right: 8px; }
+.resumeText { width: 150px; height: 40px; font-size: 30px; color: #682D00; text-align: center; }
+.endDayBtn { width: 220px; height: 52px; border-radius: 26px; background-color: #2A2A2D; justify-content: center; align-items: center; flex-direction: row; margin-top: 8px; }
+.endSquare { width: 20px; height: 20px; border-width: 3px; border-color: #DDC1B3; margin-right: 10px; }
+.endDayText { width: 130px; height: 40px; font-size: 30px; color: #DDC1B3; text-align: center; }
+.pausedRing { color: #564338; }
+/* Configure screen */
+.card { width: 400px; height: 100px; border-radius: 50px; background-color: #1B1B1E; justify-content: center; align-items: center; flex-direction: row; margin-top: 12px; }
+.stepBtn { width: 72px; height: 72px; border-radius: 36px; background-color: #2A2A2D; justify-content: center; align-items: center; }
+.stepIcon { width: 32px; height: 32px; }
+.cardMid { width: 224px; height: 90px; justify-content: center; align-items: center; flex-direction: column; }
+.cardLabel { width: 200px; height: 38px; font-size: 30px; color: #C8C6C9; text-align: center; }
+.cardValue { width: 200px; height: 50px; font-size: 38px; text-align: center; }
+.saveBtn { width: 240px; height: 64px; border-radius: 32px; background-color: #FF8A3D; justify-content: center; align-items: center; flex-direction: row; margin-top: 16px; }
+.saveText { width: 100px; height: 40px; font-size: 30px; color: #532200; text-align: center; }
+/* Main screen */
+.clockChip { width: 128px; height: 34px; border-radius: 17px; background-color: #18181B; justify-content: center; align-items: center; flex-direction: row; }
+.dot { width: 8px; height: 8px; border-radius: 4px; background-color: #4ADE80; margin-right: 8px; }
+.clockText { width: 80px; height: 30px; font-size: 24px; color: #E4E1E6; text-align: center; }
+.readyRow { width: 400px; height: 30px; justify-content: center; align-items: center; flex-direction: row; margin-top: 2px; }
+.readyWord { width: 90px; height: 30px; font-size: 24px; color: #DDC1B3; text-align: right; }
+.bullet { width: 6px; height: 6px; border-radius: 3px; background-color: #DDC1B3; margin-left: 10px; margin-right: 10px; }
+.readyCount { width: 170px; height: 30px; font-size: 24px; color: #DDC1B3; text-align: left; }
+.startCircle { width: 200px; height: 200px; border-radius: 100px; background-color: #FF8A3D; justify-content: center; align-items: center; flex-direction: column; margin-top: 26px; }
+.playIcon { width: 36px; height: 36px; }
+.startWordBox { width: 182px; height: 50px; margin-top: 4px; }
+.startSubBox { width: 182px; height: 40px; }
+.boldShift { margin-left: 2px; }
+.startWord { width: 180px; height: 50px; font-size: 38px; color: #000000; text-align: center; margin-top: 0px; }
+.startSub { width: 180px; height: 40px; font-size: 30px; color: #000000; text-align: center; }
+.configBtn { width: 220px; height: 48px; border-radius: 24px; background-color: #27272A; justify-content: center; align-items: center; flex-direction: row; margin-top: 32px; }
+.smallIcon { width: 28px; height: 28px; margin-right: 10px; }
+.configText { width: 150px; height: 30px; font-size: 24px; color: #E4E1E6; text-align: center; }
+.endRow { width: 200px; height: 32px; justify-content: center; align-items: center; flex-direction: row; margin-top: 2px; }
+.endText { width: 100px; height: 30px; font-size: 24px; color: #9CA3AF; text-align: center; }
+.pill { width: 240px; height: 64px; border-radius: 32px; font-size: 30px; text-align: center; margin-top: 12px; }
+.round { width: 68px; height: 68px; border-radius: 34px; font-size: 38px; text-align: center; margin-left: 8px; margin-right: 8px; }
+.stopBtn { width: 64px; height: 64px; border-radius: 32px; background-color: #27272A; justify-content: center; align-items: center; margin-left: 8px; margin-right: 8px; }
+.stopIcon { width: 24px; height: 24px; border-radius: 4px; background-color: #FFFFFF; }
+.iconBtn { width: 68px; height: 68px; border-radius: 34px; justify-content: center; align-items: center; margin-left: 8px; margin-right: 8px; }
+.pauseBtn { width: 84px; height: 84px; border-radius: 42px; }
+.skipBtn { width: 64px; height: 64px; border-radius: 32px; }
+.bar { width: 8px; height: 26px; border-radius: 3px; margin-left: 4px; margin-right: 4px; }
+.focusBar { background-color: #321200; }
+.restBar { background-color: #003919; }
+.skipIcon { width: 28px; height: 28px; }
+.face { width: 466px; height: 466px; }
+.layer { width: 466px; height: 466px; justify-content: flex-start; align-items: center; flex-direction: column; }
+.ring { width: 466px; height: 466px; center-x: 233px; center-y: 233px; radius: 225px; start-angle: 0deg; total-angle: 360deg; stroke-width: 10px; background-color: #1F1F22; }
+.focusRing { color: #FF8A3D; }
+.restRing { color: #4ADE80; }
+.dark { background-color: #27272A; color: #FFFFFF; }
+.orangeBg { background-color: #FF8A3D; color: #321200; }
+.greenBg { background-color: #4ADE80; color: #003919; }
+.link { width: 240px; height: 40px; font-size: 30px; color: #9CA3AF; text-align: center; margin-top: 12px; }
+/* Focus done screen */
+.badge { width: 64px; height: 64px; border-radius: 32px; justify-content: center; align-items: center; margin-top: 36px; }
+.badgeIcon { margin-right: 0px; }
+.doneTitle { width: 300px; height: 50px; font-size: 38px; color: #E4E1E6; text-align: center; margin-top: 4px; }
+.doneSub { width: 240px; height: 30px; font-size: 24px; color: #9A989B; text-align: center; }
+.restBtn { width: 250px; height: 60px; border-radius: 30px; background-color: #6DFE9C; justify-content: center; align-items: center; flex-direction: row; margin-top: 40px; }
+.restBtnText { width: 180px; height: 40px; font-size: 30px; color: #00210C; text-align: center; }
+.extendBtn { width: 180px; height: 50px; border-radius: 25px; background-color: #2A2A2D; justify-content: center; align-items: center; flex-direction: row; margin-top: 10px; }
+.extendText { width: 80px; height: 40px; font-size: 30px; color: #E4E1E6; text-align: center; }
+.doneEnd { width: 200px; height: 40px; justify-content: center; align-items: center; margin-top: 10px; }
+.doneEndText { width: 160px; height: 40px; font-size: 30px; color: #C8C6C9; text-align: center; }
+/* Glow: must stay after .ring */
+.glow1 { radius: 232px; stroke-width: 4px; color: #6B3A1F; background-color: #6B3A1F; }
+.glow2 { radius: 228px; stroke-width: 4px; color: #3F2313; background-color: #3F2313; }
+.glow3 { radius: 224px; stroke-width: 4px; color: #1F120A; background-color: #1F120A; }

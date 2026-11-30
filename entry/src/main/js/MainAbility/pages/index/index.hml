@@ -1,0 +1,213 @@
+<div class="container">
+
+  <!-- 1. READY -->
+  <div if="{{ screen == 'ready' }}" class="container">
+    <div class="clockChip">
+      <div class="dot"></div>
+      <text class="clockText">{{ clock }}</text>
+    </div>
+    <div class="readyRow">
+      <text class="readyWord">READY</text>
+      <div class="bullet"></div>
+      <text class="readyCount">{{ intervals }} INTERVALS</text>
+    </div>
+    <div class="startCircle" onclick="doStart">
+      <!-- drawn twice, 2px apart: fake bold (no font-weight on Lite) -->
+      <stack class="startWordBox">
+        <text class="startWord">START</text>
+        <text class="startWord boldShift">START</text>
+      </stack>
+      <stack class="startSubBox">
+        <text class="startSub">{{ cfgFocus }} MIN</text>
+        <text class="startSub boldShift">{{ cfgFocus }} MIN</text>
+      </stack>
+    </div>
+    <div class="configBtn" onclick="openConfig">
+      <image class="smallIcon" src="/common/sliders.png"></image>
+      <text class="configText">CONFIGURE</text>
+    </div>
+    <div class="endRow" onclick="doEndDay">
+      <image class="smallIcon" src="/common/moon.png"></image>
+      <text class="endText">End day</text>
+    </div>
+  </div>
+
+  <!-- 2. CONFIGURE -->
+  <div elif="{{ screen == 'config' }}" class="container">
+    <text class="title">CONFIGURE</text>
+    <div class="card">
+      <div class="stepBtn" onclick="focusDown">
+        <image class="stepIcon" src="/common/minus.png"></image>
+      </div>
+      <div class="cardMid">
+        <text class="cardLabel">FOCUS</text>
+        <text class="cardValue orange">{{ cfgFocus }} min</text>
+      </div>
+      <div class="stepBtn" onclick="focusUp">
+        <image class="stepIcon" src="/common/plus.png"></image>
+      </div>
+    </div>
+    <div class="card">
+      <div class="stepBtn" onclick="restDown">
+        <image class="stepIcon" src="/common/minus.png"></image>
+      </div>
+      <div class="cardMid">
+        <text class="cardLabel">REST</text>
+        <text class="cardValue green">{{ cfgRest }} min</text>
+      </div>
+      <div class="stepBtn" onclick="restUp">
+        <image class="stepIcon" src="/common/plus.png"></image>
+      </div>
+    </div>
+    <div class="saveBtn" onclick="saveConfig">
+      <image class="smallIcon" src="/common/check.png"></image>
+      <text class="saveText">SAVE</text>
+    </div>
+  </div>
+
+  <!-- 3 + 6. RUNNING (focus or rest) -->
+  <div elif="{{ screen == 'focus' || screen == 'rest' }}" class="container">
+    <stack class="face">
+      <div class="layer">
+        <div if="{{ screen == 'focus' }}" class="phaseChip">
+          <div class="chipDot orangeDot"></div>
+          <text class="chipWord orange">FOCUS</text>
+          <text class="chipCount">{{ cycle }}/{{ intervals }}</text>
+        </div>
+        <div if="{{ screen == 'rest' }}" class="phaseChip">
+          <div class="chipDot greenDot"></div>
+          <text class="chipWord green">REST</text>
+        </div>
+        <div class="digits">
+            <div class="digit">
+              <div class="segH"><div if="{{ d0a }}" class="litH"></div></div>
+              <div class="segRow"><div class="segV segGap"><div if="{{ d0f }}" class="litV"></div></div><div class="segV"><div if="{{ d0b }}" class="litV"></div></div></div>
+              <div class="segH"><div if="{{ d0g }}" class="litH"></div></div>
+              <div class="segRow"><div class="segV segGap"><div if="{{ d0e }}" class="litV"></div></div><div class="segV"><div if="{{ d0c }}" class="litV"></div></div></div>
+              <div class="segH"><div if="{{ d0d }}" class="litH"></div></div>
+            </div>
+            <div class="digit">
+              <div class="segH"><div if="{{ d1a }}" class="litH"></div></div>
+              <div class="segRow"><div class="segV segGap"><div if="{{ d1f }}" class="litV"></div></div><div class="segV"><div if="{{ d1b }}" class="litV"></div></div></div>
+              <div class="segH"><div if="{{ d1g }}" class="litH"></div></div>
+              <div class="segRow"><div class="segV segGap"><div if="{{ d1e }}" class="litV"></div></div><div class="segV"><div if="{{ d1c }}" class="litV"></div></div></div>
+              <div class="segH"><div if="{{ d1d }}" class="litH"></div></div>
+            </div>
+            <div class="colon">
+              <div class="colonDot"></div>
+              <div class="colonDot"></div>
+            </div>
+            <div class="digit">
+              <div class="segH"><div if="{{ d2a }}" class="litH"></div></div>
+              <div class="segRow"><div class="segV segGap"><div if="{{ d2f }}" class="litV"></div></div><div class="segV"><div if="{{ d2b }}" class="litV"></div></div></div>
+              <div class="segH"><div if="{{ d2g }}" class="litH"></div></div>
+              <div class="segRow"><div class="segV segGap"><div if="{{ d2e }}" class="litV"></div></div><div class="segV"><div if="{{ d2c }}" class="litV"></div></div></div>
+              <div class="segH"><div if="{{ d2d }}" class="litH"></div></div>
+            </div>
+            <div class="digit">
+              <div class="segH"><div if="{{ d3a }}" class="litH"></div></div>
+              <div class="segRow"><div class="segV segGap"><div if="{{ d3f }}" class="litV"></div></div><div class="segV"><div if="{{ d3b }}" class="litV"></div></div></div>
+              <div class="segH"><div if="{{ d3g }}" class="litH"></div></div>
+              <div class="segRow"><div class="segV segGap"><div if="{{ d3e }}" class="litV"></div></div><div class="segV"><div if="{{ d3c }}" class="litV"></div></div></div>
+              <div class="segH"><div if="{{ d3d }}" class="litH"></div></div>
+            </div>
+        </div>
+        <div class="flowRow">
+          <image if="{{ screen == 'focus' }}" class="smallIcon" src="/common/flame.png"></image>
+          <text if="{{ screen == 'focus' }}" class="flowText">Flow state</text>
+        </div>
+        <div class="controls">
+          <div class="stopBtn" onclick="doStop">
+            <div class="stopIcon"></div>
+          </div>
+          <div if="{{ screen == 'focus' }}" class="iconBtn pauseBtn orangeBg" onclick="doPause">
+            <div class="bar focusBar"></div>
+            <div class="bar focusBar"></div>
+          </div>
+          <div if="{{ screen == 'rest' }}" class="iconBtn pauseBtn greenBg" onclick="doPause">
+            <div class="bar restBar"></div>
+            <div class="bar restBar"></div>
+          </div>
+          <div class="iconBtn skipBtn dark" onclick="doSkip">
+            <image class="skipIcon" src="/common/skip.png"></image>
+          </div>
+        </div>
+      </div>
+      <!-- ring last = drawn on top of the content -->
+      <progress if="{{ screen == 'focus' }}" type="arc" class="ring focusRing" percent="{{ ringPercent }}"></progress>
+      <progress if="{{ screen == 'rest' }}" type="arc" class="ring restRing" percent="{{ ringPercent }}"></progress>
+    </stack>
+  </div>
+
+  <!-- 4. PAUSED -->
+  <div elif="{{ screen == 'paused' }}" class="container">
+    <stack class="face">
+      <div class="layer">
+        <div class="phaseChip">
+          <div class="chipDot dimDot"></div>
+          <text class="pausedWord">PAUSED</text>
+        </div>
+        <text class="time grey">{{ timeText }}</text>
+        <text class="pausedPhase">{{ phaseText }}</text>
+        <div class="resumeBtn" onclick="doResume">
+          <image class="playIcon resumeIcon" src="/common/play.png"></image>
+          <text class="resumeText">RESUME</text>
+        </div>
+        <div class="endDayBtn" onclick="doEndDay">
+          <div class="endSquare"></div>
+          <text class="endDayText">End Day</text>
+        </div>
+      </div>
+      <!-- ring last = drawn on top of the content -->
+      <progress type="arc" class="ring pausedRing" percent="{{ ringPercent }}"></progress>
+    </stack>
+  </div>
+
+  <!-- 5. FOCUS FINISHED -->
+  <div elif="{{ screen == 'focusDone' }}" class="container">
+    <stack class="face">
+      <div class="layer">
+        <div class="badge orangeBg">
+          <image class="smallIcon badgeIcon" src="/common/check.png"></image>
+        </div>
+        <text class="doneTitle">Focus done!</text>
+        <text class="doneSub">Cycle {{ cycle }} of {{ intervals }}</text>
+        <div class="restBtn" onclick="doStartRest">
+          <image class="smallIcon" src="/common/moon_dark.png"></image>
+          <text class="restBtnText">START REST</text>
+        </div>
+        <div class="extendBtn" onclick="doExtend">
+          <image class="smallIcon" src="/common/plus_orange.png"></image>
+          <text class="extendText">5 min</text>
+        </div>
+        <div class="doneEnd" onclick="doEndDay">
+          <text class="doneEndText">End day</text>
+        </div>
+      </div>
+      <!-- three faint rings imitate the glow; drawn last = on top -->
+      <progress type="arc" class="ring glow1" percent="100"></progress>
+      <progress type="arc" class="ring glow2" percent="100"></progress>
+      <progress type="arc" class="ring glow3" percent="100"></progress>
+    </stack>
+  </div>
+
+  <!-- 7. REST FINISHED -->
+  <div elif="{{ screen == 'restDone' }}" class="container">
+    <text class="title green">Rest over</text>
+    <text class="pill orangeBg" onclick="doStartWork">START WORK</text>
+    <text class="pill dark" onclick="doExtend">+ 5 min</text>
+    <text class="link" onclick="doEndDay">End day</text>
+  </div>
+
+  <!-- 8. TODAY SUMMARY -->
+  <div elif="{{ screen == 'summary' }}" class="container">
+    <text class="chip">TODAY</text>
+    <text class="big orange">{{ sumFocus }}</text>
+    <text class="muted">FOCUS TIME</text>
+    <text class="line">Completed {{ sumDone }}</text>
+    <text class="line">Unfinished {{ sumUnf }}</text>
+    <text class="line">Rest {{ sumRest }}</text>
+    <text class="pill dark" onclick="closeSummary">DONE</text>
+  </div>
+
+</div>
