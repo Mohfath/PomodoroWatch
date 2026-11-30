@@ -2,24 +2,9 @@
 
 Written 2026-11-30. Read this first, then `SPEC.md` and `FINDINGS.md` (both older; where they disagree with this file, this file wins).
 
-## !! TESTING SPEED IS ON: TIMERS RUN 5x FASTER !!
+## Timer speed: normal (SPEED = 1)
 
-Do not trust this header: check the current value with `grep -n "var SPEED" app/src/main/js/default/pages/index/index.js` (and the DevEco copy). When it is set back to 1, update this section and remove the 5x note from Claude's memory.
-
-In that file:
-
-```js
-var SPEED = 5; // TESTING ONLY
-var KEY = SPEED === 1 ? 'pomodoro_v1' : 'pomodoro_test';
-function now() { return Date.now() * SPEED; }
-```
-
-- A 25:00 focus finishes in 5 real minutes. The display jumps 5 s per second. Labels and summary show normal minutes.
-- The user asked for this "for the time being". **Set `SPEED = 1` before installing on the watch for real use**, in both copies (see below).
-- Test data is stored under `pomodoro_test`, so it does not mix with real data (`pomodoro_v1`).
-- Changing `SPEED` changes the storage key, so saved focus/rest minutes reset to 25/5.
-- `timer.js` and its tests are not affected.
-- In `index.js`, do not name a local variable `now` (it hides the `now()` function; this caused a bug once).
+`var SPEED` in `entry/src/main/js/MainAbility/pages/index/index.js` is 1 (real time). Raising it speeds timers up for testing and stores data under `pomodoro_test` instead of `pomodoro_v1`, so saved focus/rest minutes differ between the two. Do not name a local variable `now` there (it hides the `now()` function).
 
 ## Next step
 
@@ -44,6 +29,10 @@ See "Drawn digits" below.
 | Built package | `entry/build/default/outputs/default/entry-default-unsigned.hap` |
 
 **Git:** `main` of https://github.com/Mohfath/PomodoroWatch (PUBLIC repo: no personal details or secrets in files).
+
+**Page size limit (inferred):** black screen with `TypeError: wrong type of argument` at 50,676 bytes of compiled preview `index.js`; 45,903 and 46,271 launch fine. Focus, Rest and Paused share one block (and one digit copy) to stay small; Paused digits are therefore white, not dimmed (not yet previewed). Check the size and `previewer.log` after adding any screen.
+
+**Cycle count (user decision):** after the last interval the count keeps going (5, 6, 7, without "/4") until End day; no automatic wrap or day end.
 
 ## Build and test
 

@@ -3,7 +3,7 @@ import digits from '../../common/digits.js';
 import storage from '@system.storage';
 import vibrator from '@system.vibrator';
 
-var SPEED = 5; // TESTING ONLY: timers run 5x faster. Set back to 1 before installing for real use.
+var SPEED = 1; // 1 = real time. A larger number speeds timers up for testing only.
 var KEY = SPEED === 1 ? 'pomodoro_v1' : 'pomodoro_test'; // keep test data apart from real data
 function now() { return Date.now() * SPEED; }
 
@@ -17,7 +17,7 @@ export default {
     data: {
         screen: 'ready', // ready | config | focus | rest | paused | focusDone | restDone | summary
         clock: '', timeText: '', phaseText: '', ringPercent: 100,
-        cycle: 1, intervals: 4, cfgFocus: 25, cfgRest: 5,
+        cycleText: '1/4', cycleOf: '1 of 4', intervals: 4, cfgFocus: 25, cfgRest: 5,
         sumFocus: '', sumDone: 0, sumUnf: 0, sumRest: '',
         // drawn digit segments (see common/digits.js)
         d0a: false, d0b: false, d0c: false, d0d: false, d0e: false, d0f: false, d0g: false,
@@ -63,10 +63,13 @@ export default {
     refresh() {
         var s = this.s, t = now(), d = new Date();
         this.clock = pad(d.getHours()) + ':' + pad(d.getMinutes());
-        this.cycle = s.cycle; this.intervals = s.cfg.intervals;
+        var n = s.cfg.intervals, over = s.cycle > n; // past the last interval the total is dropped
+        this.intervals = n;
+        this.cycleText = over ? '' + s.cycle : s.cycle + '/' + n;
+        this.cycleOf = over ? '' + s.cycle : s.cycle + ' of ' + n;
         if (this.screen !== 'config' && this.screen !== 'summary') this.screen = s.phase;
         var p = s.phase === 'paused' ? s.resume : s.phase;
-        this.phaseText = p === 'rest' ? 'REST' : 'FOCUS ' + s.cycle + '/' + s.cfg.intervals;
+        this.phaseText = p === 'rest' ? 'REST' : 'FOCUS ' + this.cycleText;
         this.timeText = mmss(timer.remaining(s, t));
         var seg = digits.segments(Math.ceil(timer.remaining(s, t) / 1000));
         for (var k in seg) { if (this[k] !== seg[k]) this[k] = seg[k]; }

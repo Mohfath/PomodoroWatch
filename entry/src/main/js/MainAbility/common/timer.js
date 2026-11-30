@@ -49,7 +49,7 @@ function tick(s, now) {
 function startRest(s, now) { if (s.phase === 'focusDone') begin(s, 'rest', s.cfg.rest * MIN, now); }
 function startWork(s, now) {
   if (s.phase !== 'restDone') return;
-  s.cycle = s.cycle >= s.cfg.intervals ? 1 : s.cycle + 1;
+  s.cycle += 1; // keeps counting past intervals until endDay
   begin(s, 'focus', s.cfg.focus * MIN, now);
 }
 function extend(s, now) { // +5 min of the phase that just ended
@@ -69,7 +69,7 @@ function stop(s, now) {
   if (!running(s)) return;
   var wasRest = s.phase === 'rest';
   close(s, now, false);
-  if (wasRest) s.cycle = s.cycle >= s.cfg.intervals ? 1 : s.cycle + 1;
+  if (wasRest) s.cycle += 1;
   s.phase = 'ready';
 }
 function skip(s, now) {
@@ -78,7 +78,7 @@ function skip(s, now) {
   var wasFocus = s.phase === 'focus';
   close(s, now, false);
   if (wasFocus) begin(s, 'rest', s.cfg.rest * MIN, now);
-  else { s.cycle = s.cycle >= s.cfg.intervals ? 1 : s.cycle + 1; begin(s, 'focus', s.cfg.focus * MIN, now); }
+  else { s.cycle += 1; begin(s, 'focus', s.cfg.focus * MIN, now); }
 }
 // End the day: close any running phase, return the summary, reset counters.
 function endDay(s, now) {

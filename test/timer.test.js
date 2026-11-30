@@ -36,7 +36,10 @@ var sum = t.endDay(s3, 27 * M);
 assert.deepEqual(sum, { focusMs: 25 * M, completed: 1, unfinished: 0, restMs: 2 * M });
 assert.equal(s3.stats.completed, 0);
 
-// cycle wraps after the last interval
+// cycle keeps counting past the last interval (rest finished, skipped or stopped); endDay resets it
 var s4 = t.create({ intervals: 2 }); s4.cycle = 2; s4.phase = 'restDone';
-t.startWork(s4, 0); assert.equal(s4.cycle, 1);
+t.startWork(s4, 0); assert.equal(s4.cycle, 3);
+t.skip(s4, 0); t.skip(s4, 0); assert.equal(s4.cycle, 4); assert.equal(s4.phase, 'focus');
+t.skip(s4, 0); t.stop(s4, 0); assert.equal(s4.cycle, 5);
+t.endDay(s4, 0); assert.equal(s4.cycle, 1);
 console.log('all timer tests passed');

@@ -65,18 +65,25 @@
     </div>
   </div>
 
-  <!-- 3 + 6. RUNNING (focus or rest) -->
-  <div elif="{{ screen == 'focus' || screen == 'rest' }}" class="container">
+  <!-- 3 + 4 + 6. RUNNING (focus or rest) and PAUSED share one block, so the digits exist only once.
+       The wrappers keep each if-part in its own fixed place. -->
+  <div elif="{{ screen == 'focus' || screen == 'rest' || screen == 'paused' }}" class="container">
     <stack class="face">
       <div class="layer">
-        <div if="{{ screen == 'focus' }}" class="phaseChip">
-          <div class="chipDot orangeDot"></div>
-          <text class="chipWord orange">FOCUS</text>
-          <text class="chipCount">{{ cycle }}/{{ intervals }}</text>
-        </div>
-        <div if="{{ screen == 'rest' }}" class="phaseChip">
-          <div class="chipDot greenDot"></div>
-          <text class="chipWord green">REST</text>
+        <div class="chipSlot">
+          <div if="{{ screen == 'focus' }}" class="phaseChip">
+            <div class="chipDot orangeDot"></div>
+            <text class="chipWord orange">FOCUS</text>
+            <text class="chipCount">{{ cycleText }}</text>
+          </div>
+          <div if="{{ screen == 'rest' }}" class="phaseChip">
+            <div class="chipDot greenDot"></div>
+            <text class="chipWord green">REST</text>
+          </div>
+          <div if="{{ screen == 'paused' }}" class="phaseChip">
+            <div class="chipDot dimDot"></div>
+            <text class="pausedWord">PAUSED</text>
+          </div>
         </div>
         <div class="digits">
             <div class="digit">
@@ -115,51 +122,41 @@
         <div class="flowRow">
           <image if="{{ screen == 'focus' }}" class="smallIcon" src="/common/flame.png"></image>
           <text if="{{ screen == 'focus' }}" class="flowText">Flow state</text>
+          <text if="{{ screen == 'paused' }}" class="pausedPhase">{{ phaseText }}</text>
         </div>
-        <div class="controls">
-          <div class="stopBtn" onclick="doStop">
-            <div class="stopIcon"></div>
+        <div class="bottomSlot">
+          <div if="{{ screen == 'focus' || screen == 'rest' }}" class="controls">
+            <div class="stopBtn" onclick="doStop">
+              <div class="stopIcon"></div>
+            </div>
+            <div if="{{ screen == 'focus' }}" class="iconBtn pauseBtn orangeBg" onclick="doPause">
+              <div class="bar focusBar"></div>
+              <div class="bar focusBar"></div>
+            </div>
+            <div if="{{ screen == 'rest' }}" class="iconBtn pauseBtn greenBg" onclick="doPause">
+              <div class="bar restBar"></div>
+              <div class="bar restBar"></div>
+            </div>
+            <div class="iconBtn skipBtn dark" onclick="doSkip">
+              <image class="skipIcon" src="/common/skip.png"></image>
+            </div>
           </div>
-          <div if="{{ screen == 'focus' }}" class="iconBtn pauseBtn orangeBg" onclick="doPause">
-            <div class="bar focusBar"></div>
-            <div class="bar focusBar"></div>
-          </div>
-          <div if="{{ screen == 'rest' }}" class="iconBtn pauseBtn greenBg" onclick="doPause">
-            <div class="bar restBar"></div>
-            <div class="bar restBar"></div>
-          </div>
-          <div class="iconBtn skipBtn dark" onclick="doSkip">
-            <image class="skipIcon" src="/common/skip.png"></image>
+          <div if="{{ screen == 'paused' }}" class="pausedButtons">
+            <div class="resumeBtn" onclick="doResume">
+              <image class="playIcon resumeIcon" src="/common/play.png"></image>
+              <text class="resumeText">RESUME</text>
+            </div>
+            <div class="endDayBtn" onclick="doEndDay">
+              <div class="endSquare"></div>
+              <text class="endDayText">End Day</text>
+            </div>
           </div>
         </div>
       </div>
       <!-- ring last = drawn on top of the content -->
       <progress if="{{ screen == 'focus' }}" type="arc" class="ring focusRing" percent="{{ ringPercent }}"></progress>
       <progress if="{{ screen == 'rest' }}" type="arc" class="ring restRing" percent="{{ ringPercent }}"></progress>
-    </stack>
-  </div>
-
-  <!-- 4. PAUSED -->
-  <div elif="{{ screen == 'paused' }}" class="container">
-    <stack class="face">
-      <div class="layer">
-        <div class="phaseChip">
-          <div class="chipDot dimDot"></div>
-          <text class="pausedWord">PAUSED</text>
-        </div>
-        <text class="time grey">{{ timeText }}</text>
-        <text class="pausedPhase">{{ phaseText }}</text>
-        <div class="resumeBtn" onclick="doResume">
-          <image class="playIcon resumeIcon" src="/common/play.png"></image>
-          <text class="resumeText">RESUME</text>
-        </div>
-        <div class="endDayBtn" onclick="doEndDay">
-          <div class="endSquare"></div>
-          <text class="endDayText">End Day</text>
-        </div>
-      </div>
-      <!-- ring last = drawn on top of the content -->
-      <progress type="arc" class="ring pausedRing" percent="{{ ringPercent }}"></progress>
+      <progress if="{{ screen == 'paused' }}" type="arc" class="ring pausedRing" percent="{{ ringPercent }}"></progress>
     </stack>
   </div>
 
@@ -171,7 +168,7 @@
           <image class="smallIcon badgeIcon" src="/common/check.png"></image>
         </div>
         <text class="doneTitle">Focus done!</text>
-        <text class="doneSub">Cycle {{ cycle }} of {{ intervals }}</text>
+        <text class="doneSub">Cycle {{ cycleOf }}</text>
         <div class="restBtn" onclick="doStartRest">
           <image class="smallIcon" src="/common/moon_dark.png"></image>
           <text class="restBtnText">START REST</text>
