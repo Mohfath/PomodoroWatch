@@ -8,6 +8,6 @@
   },
   "description": "example description",
   "repository": {},
-  "license": "ISC",
+  "license": "MIT-0",
   "dependencies": {}
 }
