@@ -2,7 +2,7 @@
   "app": {
     "signingConfigs": [],
     "compileSdkVersion": 8,
-    "compatibleSdkVersion": 8,
+    "compatibleSdkVersion": 6,
     "products": [
       {
         "name": "default",
