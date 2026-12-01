@@ -47,3 +47,8 @@ png('flame.png', 28, [0xFF, 0xB6, 0x8D], lines(2.6, [
 png('moon_dark.png', 28, [0x00, 0x21, 0x0C], (x, y) => moon(x, y) &&
   [0, 1, 2, 3, 4, 5, 6, 7].some(k => !moon(x + 2.6 * Math.cos(k * Math.PI / 4), y + 2.6 * Math.sin(k * Math.PI / 4))));
 png('plus_orange.png', 28, [0xFF, 0xB6, 0x8D], lines(3.5, [[5, 14, 23, 14], [14, 5, 14, 23]]));
+// Rest screen: wind (three streaks, curled at the ends)
+png('wind.png', 28, [0x4A, 0xDE, 0x80], lines(2.6, [
+  ...path2([[3, 11], [16, 11], [19, 9], [19, 6], [16, 4], [13, 6]]),
+  ...path2([[3, 15], [22, 15], [25, 13], [25, 10], [22, 8]]),
+  ...path2([[3, 19], [16, 19], [19, 21], [19, 23], [16, 25], [13, 23]])]));

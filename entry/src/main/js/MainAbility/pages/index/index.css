@@ -27,7 +27,11 @@
 .pausedButtons { width: 360px; height: 140px; flex-direction: column; justify-content: flex-start; align-items: center; }
 .controls { width: 360px; height: 88px; justify-content: center; align-items: center; flex-direction: row; margin-top: 36px; }
 /* Drawn digits (shared by Focus, Rest, Paused): 44x80 each, in a 360x90 slot. */
-.digits { width: 360px; height: 90px; justify-content: center; align-items: center; flex-direction: row; margin-top: 48px; }
+.digits { width: 360px; height: 90px; justify-content: center; align-items: center; flex-direction: row; }
+.subSlot { width: 300px; height: 48px; flex-direction: column; justify-content: flex-start; align-items: center; }
+/* Rest screen only */
+.restCycle { width: 240px; height: 30px; font-size: 24px; color: #9A989B; text-align: center; margin-top: 4px; }
+.breatheText { width: 230px; height: 40px; font-size: 30px; color: #4ADE80; text-align: center; }
 .digit { width: 44px; height: 80px; flex-direction: column; align-items: center; margin-left: 4px; margin-right: 4px; }
 .segH { width: 34px; height: 10px; background-color: #1F1F22; border-radius: 5px; }
 .segRow { width: 44px; height: 25px; flex-direction: row; }
@@ -45,8 +49,8 @@
 .resumeIcon { margin-right: 8px; }
 .resumeText { width: 150px; height: 40px; font-size: 30px; color: #682D00; text-align: center; }
 .endDayBtn { width: 220px; height: 52px; border-radius: 26px; background-color: #2A2A2D; justify-content: center; align-items: center; flex-direction: row; margin-top: 8px; }
-.endSquare { width: 20px; height: 20px; border-width: 3px; border-color: #DDC1B3; margin-right: 10px; }
 .endDayText { width: 130px; height: 40px; font-size: 30px; color: #DDC1B3; text-align: center; }
+.restEnd { margin-top: 0px; margin-right: 8px; }
 .pausedRing { color: #564338; }
 /* Configure screen */
 .card { width: 400px; height: 100px; border-radius: 50px; background-color: #1B1B1E; justify-content: center; align-items: center; flex-direction: row; margin-top: 12px; }
@@ -86,7 +90,6 @@
 .skipBtn { width: 64px; height: 64px; border-radius: 32px; }
 .bar { width: 8px; height: 26px; border-radius: 3px; margin-left: 4px; margin-right: 4px; }
 .focusBar { background-color: #321200; }
-.restBar { background-color: #003919; }
 .skipIcon { width: 28px; height: 28px; }
 .face { width: 466px; height: 466px; }
 .layer { width: 466px; height: 466px; justify-content: flex-start; align-items: center; flex-direction: column; }
@@ -95,7 +98,6 @@
 .restRing { color: #4ADE80; }
 .dark { background-color: #27272A; color: #FFFFFF; }
 .orangeBg { background-color: #FF8A3D; color: #321200; }
-.greenBg { background-color: #4ADE80; color: #003919; }
 .link { width: 240px; height: 40px; font-size: 30px; color: #9CA3AF; text-align: center; margin-top: 12px; }
 /* Focus done screen */
 .badge { width: 64px; height: 64px; border-radius: 32px; justify-content: center; align-items: center; margin-top: 36px; }

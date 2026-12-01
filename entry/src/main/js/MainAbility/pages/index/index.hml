@@ -85,6 +85,10 @@
             <text class="pausedWord">PAUSED</text>
           </div>
         </div>
+        <!-- fixed-height gap above the digits, so nothing moves between screens -->
+        <div class="subSlot">
+          <text if="{{ screen == 'rest' }}" class="restCycle">Cycle {{ cycleOf }}</text>
+        </div>
         <div class="digits">
             <div class="digit">
               <div class="segH"><div if="{{ d0a }}" class="litH"></div></div>
@@ -122,20 +126,22 @@
         <div class="flowRow">
           <image if="{{ screen == 'focus' }}" class="smallIcon" src="/common/flame.png"></image>
           <text if="{{ screen == 'focus' }}" class="flowText">Flow state</text>
+          <image if="{{ screen == 'rest' }}" class="smallIcon" src="/common/wind.png"></image>
+          <text if="{{ screen == 'rest' }}" class="breatheText">Breathe Deeply</text>
           <text if="{{ screen == 'paused' }}" class="pausedPhase">{{ phaseText }}</text>
         </div>
         <div class="bottomSlot">
           <div if="{{ screen == 'focus' || screen == 'rest' }}" class="controls">
-            <div class="stopBtn" onclick="doStop">
+            <div if="{{ screen == 'focus' }}" class="stopBtn" onclick="doStop">
               <div class="stopIcon"></div>
+            </div>
+            <div if="{{ screen == 'rest' }}" class="endDayBtn restEnd" onclick="doEndDay">
+              <image class="smallIcon" src="/common/moon.png"></image>
+              <text class="endDayText">End Day</text>
             </div>
             <div if="{{ screen == 'focus' }}" class="iconBtn pauseBtn orangeBg" onclick="doPause">
               <div class="bar focusBar"></div>
               <div class="bar focusBar"></div>
-            </div>
-            <div if="{{ screen == 'rest' }}" class="iconBtn pauseBtn greenBg" onclick="doPause">
-              <div class="bar restBar"></div>
-              <div class="bar restBar"></div>
             </div>
             <div class="iconBtn skipBtn dark" onclick="doSkip">
               <image class="skipIcon" src="/common/skip.png"></image>
@@ -147,7 +153,7 @@
               <text class="resumeText">RESUME</text>
             </div>
             <div class="endDayBtn" onclick="doEndDay">
-              <div class="endSquare"></div>
+              <image class="smallIcon" src="/common/moon.png"></image>
               <text class="endDayText">End Day</text>
             </div>
           </div>
