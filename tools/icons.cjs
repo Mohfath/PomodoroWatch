@@ -43,6 +43,8 @@ const path2 = pts => pts.slice(1).map((p, i) => [...pts[i], ...p]);
 png('flame.png', 28, [0xFF, 0xB6, 0x8D], lines(2.6, [
   ...path2([[13, 2], [14, 8], [19, 11], [22, 16], [21, 22], [17, 25], [11, 25], [7, 22], [6, 16], [8, 11], [10, 13], [12, 9], [13, 2]]),
   ...path2([[14, 16], [17, 20], [16, 23], [12, 23], [11, 20], [14, 16]])]));
+// Start button: the disc itself
+png('disc.png', 200, [0xFF, 0x8A, 0x3D], (x, y) => Math.hypot(x - 100, y - 100) <= 100);
 // Focus done screen: dark moon on the green button, orange plus on +5 min
 png('moon_dark.png', 28, [0x00, 0x21, 0x0C], (x, y) => moon(x, y) &&
   [0, 1, 2, 3, 4, 5, 6, 7].some(k => !moon(x + 2.6 * Math.cos(k * Math.PI / 4), y + 2.6 * Math.sin(k * Math.PI / 4))));

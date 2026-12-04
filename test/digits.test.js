@@ -1,5 +1,5 @@
 import assert from 'assert';
-import digits from '../entry/src/main/js/MainAbility/common/digits.js';
+import digits from '../entry/src/main/js/default/common/digits.js';
 
 // Hand-written: which of the segments a-g are lit (a top, b/c right, d bottom, e/f left, g middle)
 var LIT = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];

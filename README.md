@@ -1,10 +1,14 @@
+<p align="center"><img src="docs/logo.png" width="140" alt="PomodoroWatch logo: a tomato with clock hands"></p>
+
 # PomodoroWatch
 
 A Pomodoro focus timer for the **Huawei Watch GT 3** (466×466 round screen, HarmonyOS Lite Wearable), written in HML, CSS and JavaScript with DevEco Studio.
 
 Start your working day with one tap, alternate between focus and rest, and end the day with a summary of what you got done. Everything stays on the watch.
 
-> **Status: work in progress.** The app runs in the DevEco Previewer. It has not been tried on a real watch yet.
+> **Status: working copy (v1.0.0).** The app installs and runs on a real Watch GT 3. Vibration, background timing and saved data have not been confirmed on the watch yet.
+
+If you are fighting to get your own app onto a GT 3, jump to [Lessons learned](#lessons-learned).
 
 ## Screenshots
 
@@ -40,24 +44,121 @@ These are the **design targets**, not screenshots of the app. The built screens 
 
 | Path | Contents |
 |---|---|
-| `entry/src/main/js/MainAbility/common/timer.js` | Timer state machine (pure JavaScript) |
-| `entry/src/main/js/MainAbility/common/digits.js` | Segments for the large countdown digits |
-| `entry/src/main/js/MainAbility/pages/index/` | The screens (`index.hml`, `index.css`, `index.js`) |
+| `entry/src/main/js/default/common/timer.js` | Timer state machine (pure JavaScript) |
+| `entry/src/main/js/default/common/digits.js` | Segments for the large countdown digits |
+| `entry/src/main/js/default/pages/index/` | The screens (`index.hml`, `index.css`, `index.js`) |
 | `test/` | Tests for the timer logic and digits |
-| `tools/` | Scripts that draw the icons |
+| `tools/` | Scripts that draw the icons and logo, and `patch-hvigor.js` |
 | `stitch_smartwatch_pomodoro_timer_ui.zip` | Original design and design notes |
 | `SPEC.md`, `FINDINGS.md`, `HANDOVER.md` | Early spec, research, and current state |
 
-## Build and run
+## Build
 
-You need DevEco Studio 3.1 with the Lite Wearable SDK (API 8).
+You need DevEco Studio 3.1 (3.1.0.501 was used) with the Lite Wearable SDK, compile API 8. The app declares compatible API 6.
 
 1. Clone the repository into a path **without spaces** (DevEco rejects them).
-2. Open the folder in DevEco Studio.
-3. Choose **Build > Build Hap(s)/APP(s) > Build Hap(s)**.
-4. Open **View > Tool Windows > Previewer**.
+2. Open the folder in DevEco Studio and let it sync.
+3. Run the build plug-in patch (see [why](#the-build-plug-in-breaks-signed-watch-builds)), then restart DevEco:
 
-The built package is unsigned. Installing it on a watch needs a Huawei developer account, a signing certificate, and a profile that lists the watch.
+   ```
+   node tools/patch-hvigor.js
+   ```
+
+4. Choose **Build > Build Hap(s)/APP(s) > Build Hap(s)**.
+
+To try it without a watch, open **View > Tool Windows > Previewer**.
+
+## Install on your watch
+
+You need a Huawei developer account, the watch paired with Huawei Health on an Android phone, and DevEco Assistant on that phone.
+
+1. In `entry/src/main/config.json`, change `bundleName` to your own.
+2. In AppGallery Connect, create a debug certificate, an app with that bundle name, register your watch (DevEco Assistant shows its UDID), and create a debug profile.
+3. Add the key store, certificate and profile to the signing settings in DevEco, then build. DevEco writes these settings into `build-profile.json5`: **do not commit that file afterwards.**
+4. Copy `entry/build/default/outputs/default/entry-default-signed.hap` to the phone:
+
+   ```
+   adb push entry-default-signed.hap /sdcard/haps/pomodoro.hap
+   ```
+
+5. With Huawei Health running, open DevEco Assistant and choose **Apps > Install**.
+6. Turn off USB debugging when you are done.
+
+### Getting DevEco Assistant
+
+HUAWEI DevEco Assistant is the Android app that sends a `.hap` to the watch. AppGallery did not offer it in our region. Huawei developer support explained that the GitCode download now asks for phone verification, and pointed to this GitHub mirror, which needs no sign-in:
+
+**[HUAWEIDevEcoAssistant_v1.1.3.641.apk](https://github.com/megaacheyounes/deveco-studio-assistant/blob/main/HUAWEIDevEcoAssistant_v1.1.3.641.apk)**
+
+The version we installed and used is identical to that file (4,105,930 bytes). SHA-256:
+
+```
+e1c878006673133fc903f4c020305ca4bb4cc27ac7a7bf1a75a38b0a0f52ec0d
+```
+
+The repository belongs to a third party, not to Huawei, and the APK's signing certificate matches neither Huawei AppGallery's nor Huawei Health's. Check the hash, and install it at your own risk. Other versions in that repository were not tried here.
+
+## Lessons learned
+
+Found on a real Watch GT 3 unless a line says otherwise.
+
+### Install errors
+
+| Code | Meaning | What caused it here |
+|---|---|---|
+| 40 | Profile parse failed ("Invalid configuration file format") | The signed binary held only the signature, no app. Also: compatible SDK 8, or a missing `icon_small.png` |
+| 34 | JavaScript to bytecode transform failed ("Internal error") | The JavaScript folder was not named `default` |
+| 92 | Uninstall: no such app | Nothing of that name is on the watch |
+| 10 | Internal error | Not seen here |
+
+The names come from `appexecfwk_errors.h` in [OpenHarmony's lite bundle framework](https://github.com/openharmony/bundlemanager_bundle_framework_lite).
+
+### Name the JavaScript folder `default`
+
+The watch only accepted the app when its code was packaged under `assets/js/default`. In `config.json`:
+
+- the ability's `srcPath` is `default`;
+- the ability name and the `js` component name stay equal to each other (`.MainAbility` here), or the build fails.
+
+After renaming the folder, delete `entry/build`, otherwise both folders end up in the package. A trivial test page, a clean build, a watch restart and minified or precompiled JavaScript did not fix error 34.
+
+### The build plug-in breaks signed watch builds
+
+`@ohos/hvigor-ohos-plugin` 2.4.2 has three problems with Lite Wearable packages. `tools/patch-hvigor.js` fixes them:
+
+- signing writes onto its own input file and erases the app (error 40);
+- signing and packaging are skipped when only the code changed, leaving an unsigned or old app in the `.hap`;
+- the binary is not truncated when rebuilt, so old data stays at the end.
+
+Run the patch again whenever `node_modules` is reinstalled. It was verified with command-line builds, not yet from the DevEco window.
+
+### Checking and installing a package
+
+- `entry-default-signed.hap` is a zip. Its `bin/entry-default.bin` holds the app. If that file is only about 7 KB, it is a signature without an app.
+- Keep `icon_small.png` in the media resources.
+- DevEco Assistant rejected a release build (`-p debuggable=false`) as "not one standard hap".
+- The assistant's file list refreshes after you force-stop and reopen it.
+- If it only offers **Connect** although Huawei Health shows the watch, force-stop it and reopen it with the phone unlocked.
+- Error text can be hard to read in dark mode; `adb logcat` shows the assistant's error codes.
+- DevEco's region had to be set to China: with the US region the SDK license was reported as not accepted.
+
+### Building from the command line
+
+Use DevEco's Node 16, set `JAVA_HOME` to DevEco's `jbr` folder (with its `bin` on `PATH`), and call `hvigor-simple.js` (`hvigor.js` failed):
+
+```
+node node_modules/@ohos/hvigor/bin/hvigor-simple.js --mode module -p product=default assembleHap --no-daemon
+```
+
+### The watch is not the Previewer
+
+- Text set at 24px (in 30px-high boxes) did not show on the watch, although the Previewer showed it. 30px and 38px text showed, so this app now uses only those.
+- A 200px circle drawn with `border-radius` had notches on the watch. It is now an image. Smaller rounded buttons look fine.
+- Text above 38px did not render (Previewer), so the countdown digits are drawn from small bars.
+- There is no `font-weight`. Bold is imitated by drawing text twice, 2px apart.
+- Give text, rows and containers an explicit width and height.
+- A large compiled page gave a black screen in the Previewer: about 46 KB worked and about 51 KB failed.
+- Some string methods threw `TypeError: Expected a function` (Previewer).
 
 ## Tests
 
@@ -69,19 +170,10 @@ node --test
 
 The tests cover the timer logic and digit segments, not the screens.
 
-## Lite Wearable notes
-
-Things learned from the Previewer that may save you time (not checked on a real watch):
-
-- Text larger than 38px did not render, so the countdown digits are drawn from small bars.
-- There is no `font-weight`.
-- Text, rows and containers need an explicit width and height.
-- A large compiled page can give a black screen: about 46 KB worked and about 51 KB failed.
-
 ## Roadmap
 
+- Confirm vibration, background timing and saved data on the watch.
 - Finish the Rest over and Today summary screens.
-- Sign the app and test it on a real Watch GT 3, including vibration, background timing and storage.
 
 ## License
 

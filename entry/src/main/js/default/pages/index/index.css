@@ -30,7 +30,7 @@
 .digits { width: 360px; height: 90px; justify-content: center; align-items: center; flex-direction: row; }
 .subSlot { width: 300px; height: 48px; flex-direction: column; justify-content: flex-start; align-items: center; }
 /* Rest screen only */
-.restCycle { width: 240px; height: 30px; font-size: 24px; color: #9A989B; text-align: center; margin-top: 4px; }
+.restCycle { width: 240px; height: 40px; font-size: 30px; color: #9A989B; text-align: center; margin-top: 4px; }
 .breatheText { width: 230px; height: 40px; font-size: 30px; color: #4ADE80; text-align: center; }
 .digit { width: 44px; height: 80px; flex-direction: column; align-items: center; margin-left: 4px; margin-right: 4px; }
 .segH { width: 34px; height: 10px; background-color: #1F1F22; border-radius: 5px; }
@@ -62,25 +62,27 @@
 .saveBtn { width: 240px; height: 64px; border-radius: 32px; background-color: #FF8A3D; justify-content: center; align-items: center; flex-direction: row; margin-top: 16px; }
 .saveText { width: 100px; height: 40px; font-size: 30px; color: #532200; text-align: center; }
 /* Main screen */
-.clockChip { width: 128px; height: 34px; border-radius: 17px; background-color: #18181B; justify-content: center; align-items: center; flex-direction: row; }
+.clockChip { width: 150px; height: 40px; border-radius: 20px; background-color: #18181B; justify-content: center; align-items: center; flex-direction: row; }
 .dot { width: 8px; height: 8px; border-radius: 4px; background-color: #4ADE80; margin-right: 8px; }
-.clockText { width: 80px; height: 30px; font-size: 24px; color: #E4E1E6; text-align: center; }
-.readyRow { width: 400px; height: 30px; justify-content: center; align-items: center; flex-direction: row; margin-top: 2px; }
-.readyWord { width: 90px; height: 30px; font-size: 24px; color: #DDC1B3; text-align: right; }
+.clockText { width: 100px; height: 40px; font-size: 30px; color: #E4E1E6; text-align: center; }
+.readyRow { width: 400px; height: 40px; justify-content: center; align-items: center; flex-direction: row; margin-top: 2px; }
+.readyWord { width: 110px; height: 40px; font-size: 30px; color: #DDC1B3; text-align: right; }
 .bullet { width: 6px; height: 6px; border-radius: 3px; background-color: #DDC1B3; margin-left: 10px; margin-right: 10px; }
-.readyCount { width: 170px; height: 30px; font-size: 24px; color: #DDC1B3; text-align: left; }
-.startCircle { width: 200px; height: 200px; border-radius: 100px; background-color: #FF8A3D; justify-content: center; align-items: center; flex-direction: column; margin-top: 26px; }
+.readyCount { width: 210px; height: 40px; font-size: 30px; color: #DDC1B3; text-align: left; }
+.startCircle { width: 200px; height: 200px; margin-top: 18px; }
+.startFill { width: 200px; height: 200px; }
+.startLabels { justify-content: center; align-items: center; flex-direction: column; }
 .playIcon { width: 36px; height: 36px; }
 .startWordBox { width: 182px; height: 50px; margin-top: 4px; }
 .startSubBox { width: 182px; height: 40px; }
 .boldShift { margin-left: 2px; }
 .startWord { width: 180px; height: 50px; font-size: 38px; color: #000000; text-align: center; margin-top: 0px; }
 .startSub { width: 180px; height: 40px; font-size: 30px; color: #000000; text-align: center; }
-.configBtn { width: 220px; height: 48px; border-radius: 24px; background-color: #27272A; justify-content: center; align-items: center; flex-direction: row; margin-top: 32px; }
+.configBtn { width: 260px; height: 48px; border-radius: 24px; background-color: #27272A; justify-content: center; align-items: center; flex-direction: row; margin-top: 20px; }
 .smallIcon { width: 28px; height: 28px; margin-right: 10px; }
-.configText { width: 150px; height: 30px; font-size: 24px; color: #E4E1E6; text-align: center; }
-.endRow { width: 200px; height: 32px; justify-content: center; align-items: center; flex-direction: row; margin-top: 2px; }
-.endText { width: 100px; height: 30px; font-size: 24px; color: #9CA3AF; text-align: center; }
+.configText { width: 190px; height: 40px; font-size: 30px; color: #E4E1E6; text-align: center; }
+.endRow { width: 200px; height: 40px; justify-content: center; align-items: center; flex-direction: row; margin-top: 2px; }
+.endText { width: 120px; height: 40px; font-size: 30px; color: #9CA3AF; text-align: center; }
 .pill { width: 240px; height: 64px; border-radius: 32px; font-size: 30px; text-align: center; margin-top: 12px; }
 .round { width: 68px; height: 68px; border-radius: 34px; font-size: 38px; text-align: center; margin-left: 8px; margin-right: 8px; }
 .stopBtn { width: 64px; height: 64px; border-radius: 32px; background-color: #27272A; justify-content: center; align-items: center; margin-left: 8px; margin-right: 8px; }
@@ -103,8 +105,8 @@
 .badge { width: 64px; height: 64px; border-radius: 32px; justify-content: center; align-items: center; margin-top: 36px; }
 .badgeIcon { margin-right: 0px; }
 .doneTitle { width: 300px; height: 50px; font-size: 38px; color: #E4E1E6; text-align: center; margin-top: 4px; }
-.doneSub { width: 240px; height: 30px; font-size: 24px; color: #9A989B; text-align: center; }
-.restBtn { width: 290px; height: 60px; border-radius: 30px; background-color: #6DFE9C; justify-content: center; align-items: center; flex-direction: row; margin-top: 40px; }
+.doneSub { width: 240px; height: 40px; font-size: 30px; color: #9A989B; text-align: center; }
+.restBtn { width: 290px; height: 60px; border-radius: 30px; background-color: #6DFE9C; justify-content: center; align-items: center; flex-direction: row; margin-top: 30px; }
 .restBtnText { width: 220px; height: 40px; font-size: 30px; color: #00210C; text-align: center; }
 .extendBtn { width: 200px; height: 50px; border-radius: 25px; background-color: #2A2A2D; justify-content: center; align-items: center; flex-direction: row; margin-top: 10px; }
 .extendText { width: 110px; height: 40px; font-size: 30px; color: #E4E1E6; text-align: center; }

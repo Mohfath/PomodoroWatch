@@ -1,5 +1,5 @@
 import assert from 'assert';
-import t from '../entry/src/main/js/MainAbility/common/timer.js';
+import t from '../entry/src/main/js/default/common/timer.js';
 var M = 60000;
 
 // full cycle: focus -> rest -> focus, completed counted, time summed

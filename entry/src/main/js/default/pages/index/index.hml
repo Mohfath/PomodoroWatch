@@ -12,14 +12,20 @@
       <text class="readyCount">{{ intervals }} INTERVALS</text>
     </div>
     <div class="startCircle" onclick="doStart">
-      <!-- drawn twice, 2px apart: fake bold (no font-weight on Lite) -->
-      <stack class="startWordBox">
-        <text class="startWord">START</text>
-        <text class="startWord boldShift">START</text>
-      </stack>
-      <stack class="startSubBox">
-        <text class="startSub">{{ cfgFocus }} MIN</text>
-        <text class="startSub boldShift">{{ cfgFocus }} MIN</text>
+      <!-- an image: the watch draws a 100px border-radius with notches -->
+      <stack class="startFill">
+        <image class="startFill" src="/common/disc.png"></image>
+        <div class="startFill startLabels">
+          <!-- drawn twice, 2px apart: fake bold (no font-weight on Lite) -->
+          <stack class="startWordBox">
+            <text class="startWord">START</text>
+            <text class="startWord boldShift">START</text>
+          </stack>
+          <stack class="startSubBox">
+            <text class="startSub">{{ cfgFocus }} MIN</text>
+            <text class="startSub boldShift">{{ cfgFocus }} MIN</text>
+          </stack>
+        </div>
       </stack>
     </div>
     <div class="configBtn" onclick="openConfig">
