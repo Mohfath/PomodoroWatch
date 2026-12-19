@@ -2,7 +2,7 @@
 
 Target: Huawei Watch GT 3 (466×466 round AMOLED, Lite Wearable, DevEco Studio, HML/CSS/JS).
 Design source: `stitch_smartwatch_pomodoro_timer_ui.zip` (8 screens + `DESIGN.md`, "Circadian Focus").
-Status: developer account being created by the user. Real-watch install is still unverified (see FINDINGS.md).
+Status (2026-12-19): the app was built and installs on a real Watch GT 3, but it cannot work as a timer (the app is closed when the screen turns off). This file is the original plan, kept as history. See HANDOVER.md and README.md.
 
 ## Screens (from the design)
 | # | Screen | Contents | Actions |

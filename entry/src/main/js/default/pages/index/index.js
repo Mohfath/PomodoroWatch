@@ -2,16 +2,19 @@ import timer from '../../common/timer.js';
 import digits from '../../common/digits.js';
 import storage from '@system.storage';
 import vibrator from '@system.vibrator';
+import brightness from '@system.brightness';
 
 var SPEED = 1; // 1 = real time. A larger number speeds timers up for testing only.
-var KEY = SPEED === 1 ? 'pomodoro_v1' : 'pomodoro_test'; // keep test data apart from real data
+var KEY = SPEED === 1 ? 'pomodoro_v2' : 'pomodoro_test2'; // keep test data apart from real data
 function now() { return Date.now() * SPEED; }
 
 function pad(n) { return n < 10 ? '0' + n : '' + n; }
 function mmss(ms) { var s = Math.ceil(ms / 1000); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
 function hm(ms) { var m = Math.round(ms / 60000); return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + 'm'; }
-function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function today() { var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
 function buzz() { try { vibrator.vibrate({ mode: 'long' }); } catch (e) {} } // unverified on GT3
+// Only stops the inactivity timeout: covering the screen still turns it off.
+function keepScreen(on) { try { brightness.setKeepScreenOn({ keepScreenOn: on }); } catch (e) {} }
 
 export default {
     data: {
@@ -34,14 +37,12 @@ export default {
             storage.get({
                 key: KEY, default: '',
                 success: function (raw) {
-                    try {
-                        var saved = JSON.parse(raw);
-                        if (saved && saved.s) {
-                            self.s = saved.s;
-                            // new day: keep config, drop yesterday's counters and unfinished phase
-                            if (saved.day !== self.day) timer.endDay(self.s, now());
-                        }
-                    } catch (e) {}
+                    var saved = timer.unpack(raw);
+                    if (saved) {
+                        self.s = saved.s;
+                        // new day: keep config, drop yesterday's counters and unfinished phase
+                        if (saved.day !== self.day) timer.endDay(self.s, now());
+                    }
                     self.refresh();
                 },
                 fail: function () { self.refresh(); }
@@ -51,7 +52,14 @@ export default {
         this.ticker = setInterval(function () { self.onTick(); }, 1000);
     },
 
-    onDestroy() { clearInterval(this.ticker); },
+    onShow() { this.awake = null; this.keepAwake(); },
+    onDestroy() { clearInterval(this.ticker); keepScreen(false); },
+
+    // the screen stays on while a timer runs
+    keepAwake() {
+        var on = this.s.phase === 'focus' || this.s.phase === 'rest';
+        if (on !== this.awake) { this.awake = on; keepScreen(on); }
+    },
 
     onTick() {
         var before = this.s.phase;
@@ -75,9 +83,17 @@ export default {
         for (var k in seg) { if (this[k] !== seg[k]) this[k] = seg[k]; }
         this.ringPercent = s.total ? Math.round(timer.remaining(s, t) * 100 / s.total) : 0; // time left
         if (this.screen !== 'config') { this.cfgFocus = s.cfg.focus; this.cfgRest = s.cfg.rest; }
+        this.keepAwake();
     },
 
-    save() { try { storage.set({ key: KEY, value: JSON.stringify({ day: this.day, s: this.s }) }); } catch (e) {} },
+    save() {
+        try {
+            storage.set({
+                key: KEY, value: timer.pack(this.s, this.day),
+                fail: function (data, code) { console.error('save failed ' + code); }
+            });
+        } catch (e) {}
+    },
     act(fn) { fn(this.s, now()); this.save(); this.refresh(); },
 
     doStart() { this.act(timer.start); },

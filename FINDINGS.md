@@ -2,6 +2,8 @@
 
 Date: 2026-11-23
 
+> Note (2026-12-19): these are the early findings, from before the app ran on the watch. The project is now a reference only: see HANDOVER.md and README.md.
+
 ## Goal
 A Pomodoro timer app for the Huawei Watch GT 3.
 - Enable it at the start of the working day.

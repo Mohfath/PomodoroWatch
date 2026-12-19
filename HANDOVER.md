@@ -1,18 +1,39 @@
 # Handover: Pomodoro app for Huawei Watch GT 3
 
-Last updated 2026-12-04. **Read this first**, then `SPEC.md` and `FINDINGS.md` (both older; where they disagree with this file, this file wins).
+Last updated 2026-12-19. **Read this first**, then `SPEC.md` and `FINDINGS.md` (both older, written before the app ran on the watch; where they disagree with this file, this file wins).
 
-**Working copy, released as v1.0.0 (2026-12-04): the app installs and runs on the real watch.** Vibration, background timers and storage are unconfirmed. Next: "Watch testing" below.
+## Project status: reference only (2026-12-19)
+
+**The project is closed as a reference.** The user concluded the app cannot work as a Pomodoro timer on the Watch GT 3: after the screen turns off the app is closed and its timers are lost. `README.md` ("Why it does not work as a timer") and the v1.0.0 release say so, and the GitHub repository description does too. No further work is planned. The README's lessons about building, signing and installing a Lite Wearable app are the useful part.
+
+- v1.0.0 (2026-12-04, "working copy"): installs and runs on the real watch; the screens look as designed.
+- Not working on the watch: timing while the screen is off, and saved state (probably, see below).
+- Never confirmed: vibration.
+- Not done: the Rest over and Today summary screens.
+- Possible, never tried: a phone companion app that raises the alert (probably needs Huawei's Wear Engine; not researched). A store release looks blocked for API 6 (see "Done" below; unverified for the user's account and region).
+
+## Timer fix (built 2026-12-05, never installed or tested; committed 2026-12-19)
+
+This is in the repository as an untested attempt. It was not confirmed to help, and the README describes the app as not working. If anyone picks it up, the steps below are how to test it.
+
+- Problem the user reported: after the screen turns off the app is recycled and timers are lost.
+- Likely cause (from the OpenHarmony `@system.storage` docs, not confirmed on the watch): a lite wearable value must be under 128 bytes; the saved JSON was 212-230 bytes and errors were ignored.
+- Changed: `timer.pack` / `timer.unpack` (58-83 bytes, key `pomodoro_v2`); screen kept on during focus and rest (`@system.brightness`, only stops the inactivity timeout); `ohos.permission.VIBRATE` in `config.json`.
+- Checked: `node --test` passes; a throwaway script ran the page script with stand-in watch modules across restarts; builds succeed. Compiled page 47,276 bytes (45,979 worked on the watch): comments in `timer.js` were trimmed because they are copied into it. A black screen would mean the page is too large or an import failed.
+- Reconnect the phone (USB debugging on). Packages are in `backup-before-save-fix/` (git-ignored), neither is on the phone yet: `adb push` `pomodoro-save-vibrate.hap` to `/sdcard/haps/` and install it; if the install fails (error 46 would point at the permission), install `pomodoro-save.hap`. `pomodoro-tomato.hap` on the phone is the rollback. The same folder holds the files from before the change and the phone install scripts (`cycle.py <name.hap>`, file in `/sdcard/haps`).
+- User test: set focus to 30, Save, close, reopen (expect 30). Start a 5 minute focus, close, reopen after 2 minutes (about 3 left) and after 6 (Focus done). Leave a running focus untouched 2-3 minutes: does the screen stay lit? Does it vibrate at the end?
+- If settings still reset, show the storage `fail` code on screen before guessing again.
+- Update `README.md` only with what the watch test confirms. If the test passes, the "does not work" wording in the README and the repository description is out of date.
 
 ## Start here
 
 1. This folder (the one holding this file) is the only working copy. Open it in DevEco and edit files here directly. DevEco rejects paths containing spaces.
 2. The user confirmed on 2026-12-01 that DevEco builds from this folder. The Previewer has not been reported on since the move.
-3. Next work, one screen at a time:
+3. If the project is ever resumed (it is closed as a reference, see "Project status"), one screen at a time:
+   - First: test the timer fix on the watch (see "Timer fix" above).
    - Check the Focus done buttons: START REST, +5 min, End day.
    - Rest screen is done. Compiled page was 45,891 bytes on 2026-12-01: free up room before adding screens.
    - Build Rest over, then Today summary (watch the page size limit below).
-   - First: test the installed app on the watch (see "Not verified"). The screen work above comes after.
 
 ## How the user likes to work
 
@@ -128,12 +149,12 @@ Install fails: "40. Invalid configuration file format." (white text on a white d
 - **Do not commit `build-profile.json5`:** it now holds local signing details. DevEco also reordered keys in `package.json` and `entry/package.json` (no value changes seen) and added an empty `devDependencies` to `entry/package-lock.json`: leave all three uncommitted.
 - If the assistant offers only **Connect** although Huawei Health shows the watch: its log said "User unauthorized in wear engine". Force-stopping it and reopening with the phone unlocked fixed it.
 - Huawei forum staff: the GT 3 stops at API 6, and a higher one fails with "Error 40" ([thread](https://forums.developer.huawei.com/forumPortal/en/topic/0201202047517553128)). Compatible is already 6.
-- `config.json` requests no vibration permission; check vibration on the watch. A user in that thread got "Error 46" until each permission entry had `reason` and `usedScene`.
-- A sibling folder `PomodoroWatch-variants` is a throwaway build copy with local signing details; safe to delete. Test `.hap` files remain in `/sdcard/haps` on the phone.
-- When testing is over, remind the user to turn off USB debugging.
+- `config.json` now requests `ohos.permission.VIBRATE` with `reason` and `usedScene` (a user in that thread got "Error 46" until each entry had both); not installed, so not checked on the watch.
+- A sibling folder `PomodoroWatch-variants` is a throwaway build copy with local signing details; safe to delete. On the phone, `/sdcard/haps` holds only `pomodoro-tomato.hap` (the v1.0.0 build); the other test files were deleted on 2026-12-04.
+- Remind the user to turn off USB debugging on the phone.
 
 ## Not verified
 
-- The app opens and the user reported the pages look good. Vibration, background timers and storage are unconfirmed on the watch.
+- The app opens and the user reported the pages look good. Timers are lost when the screen turns off (reported by the user, 2026-12-04/05). Why saved state did not survive is unconfirmed: the likely cause is the 128-byte storage limit. Vibration is unconfirmed.
 - The original `config.json` had a `distroFilter` for the round 466x466 screen; this one does not.
 - A new day resets counters only when the app starts, not if it stays open past midnight.
