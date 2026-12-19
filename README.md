@@ -6,7 +6,7 @@ A Pomodoro focus timer for the **Huawei Watch GT 3** (466×466 round screen, Har
 
 Start your working day with one tap, alternate between focus and rest, and end the day with a summary of what you got done. Everything stays on the watch.
 
-> **Status: working copy (v1.0.0).** The app installs and runs on a real Watch GT 3. Vibration, background timing and saved data have not been confirmed on the watch yet.
+> **Status: a reference project, not a usable Pomodoro timer.** The app installs and runs on a real Watch GT 3, but it cannot do what a Pomodoro timer must: keep counting and alert you while the screen is off. On the author's watch the app is closed after the screen turns off and its timers are lost. Read this repository for the lessons in it, not to get a timer. See [Why it does not work as a timer](#why-it-does-not-work-as-a-timer).
 
 If you are fighting to get your own app onto a GT 3, jump to [Lessons learned](#lessons-learned).
 
@@ -29,6 +29,8 @@ These are the **design targets**, not screenshots of the app. The built screens 
 | <img src="docs/screenshots/design-focus-done.png" width="220" alt="Design of the focus done screen"> | <img src="docs/screenshots/design-rest-over.png" width="220" alt="Design of the rest over screen"> | <img src="docs/screenshots/design-summary.png" width="220" alt="Design of the today summary screen"> |
 
 ## Features
+
+This is what the app was designed to do. Saving, timing while the screen is off and vibration did not work or were never confirmed on the watch.
 
 - **Focus and rest cycles**, 25 and 5 minutes by default. Focus is adjustable from 5 to 90 minutes, rest from 1 to 30.
 - **Cycle counter** for 4 intervals. It keeps counting after the fourth until you end the day.
@@ -97,6 +99,16 @@ e1c878006673133fc903f4c020305ca4bb4cc27ac7a7bf1a75a38b0a0f52ec0d
 ```
 
 The repository belongs to a third party, not to Huawei, and the APK's signing certificate matches neither Huawei AppGallery's nor Huawei Health's. Check the hash, and install it at your own risk. Other versions in that repository were not tried here.
+
+## Why it does not work as a timer
+
+A Pomodoro timer has to keep running, and alert you, while you are not looking at the watch. This app cannot.
+
+- **What happened (v1.0.0, author's watch):** a while after the screen turns off, the app is closed and the running timer is gone.
+- **No background work found:** the author found no way for a Lite Wearable app to keep running in the background or to schedule an alert while it is closed. This was not checked exhaustively.
+- **Keeping the screen on only half helps:** on lite wearables, [`brightness.setKeepScreenOn`](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-basic-services-kit/js-apis-system-brightness.md) only stops the inactivity timeout. Covering the screen, or the end of the keep-on period, still turns it off. You would have to keep the watch lit for the whole focus session.
+- **Saved state probably never saved:** the [storage documentation](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkdata/js-apis-system-storage.md) says a value on a lite wearable must be under 128 bytes. This app saves 212 to 230 bytes and ignores the error, so settings and the running timer were most likely never stored. This was not confirmed on the watch. A compact version was written but never tested, and is not in this repository.
+- **Not tried:** an Android companion app that sets the alert on the phone. It would probably need Huawei's Wear Engine service, which was not researched.
 
 ## Lessons learned
 
@@ -172,8 +184,7 @@ The tests cover the timer logic and digit segments, not the screens.
 
 ## Roadmap
 
-- Confirm vibration, background timing and saved data on the watch.
-- Finish the Rest over and Today summary screens.
+The original plan (finish the Rest over and Today summary screens, confirm vibration and saved data) is not being pursued, because the app cannot do its main job. See [Status](#pomodorowatch).
 
 ## License
 
